@@ -19,8 +19,8 @@ dependencies = [
     # working on Linux CI, where only the pure logic runs.
     "hidapi==0.15.0; sys_platform == 'darwin'",
     "rumps==0.4.0; sys_platform == 'darwin'",
-    "pyobjc-framework-Cocoa==12.2.2; sys_platform == 'darwin'",
-    "pyobjc-framework-ServiceManagement==12.2.2; sys_platform == 'darwin'",
+    "pyobjc-framework-Cocoa==13.1; sys_platform == 'darwin'",
+    "pyobjc-framework-ServiceManagement==13.1; sys_platform == 'darwin'",
 ]
 
 [project.optional-dependencies]
