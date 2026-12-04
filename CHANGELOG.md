@@ -3,6 +3,13 @@
 All notable changes are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.3.2](https://github.com/menil/Limberwisk/compare/v0.3.1...v0.3.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* ignore not-running readings from app list changes ([67f5adc](https://github.com/menil/Limberwisk/commit/67f5adcf974e727c5337c0cb30aca0bc85a13762))
+
 ## [0.3.1](https://github.com/menil/Limberwisk/compare/v0.3.0...v0.3.1) (2026-11-22)
 
 
