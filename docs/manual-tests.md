@@ -42,6 +42,7 @@ section 4) is revised before anything else is trusted.
 - [ ] **Hold** the button: dictates while held, stops on release
 - [ ] A very quick tap-tap does not leave Wispr stuck recording
 - [ ] Quit Wispr: LED turns blue and touching does nothing (Wispr is not relaunched)
+- [ ] Force quit Wispr: LED turns blue
 - [ ] Start Wispr again: LED returns to red within a few seconds, without restarting Limberwisk.
       Launch it by path (`open "/Applications/Wispr Flow.app"`) or from Finder. Not
       `open -a "Wispr Flow"`: a helper app nested inside it has the same name and that

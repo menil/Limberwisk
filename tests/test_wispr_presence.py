@@ -83,6 +83,24 @@ def test_quitting_is_seen_through_the_terminate_notification():
     assert harness.changes == [True, False]
 
 
+def test_a_list_change_cannot_report_a_quit():
+    # Seen in the field: the query came back empty while the same Wispr Flow process ran on.
+    harness = Harness(running=True)
+    harness.presence.start()
+    harness.running_apps = []
+    harness.watch.fire()
+    assert harness.changes == [True]
+
+
+def test_a_quit_is_still_reported_after_an_ignored_reading():
+    harness = Harness(running=True)
+    harness.presence.start()
+    harness.running_apps = []
+    harness.watch.fire()
+    harness.quit()
+    assert harness.changes == [True, False]
+
+
 def test_a_second_copy_quitting_does_not_read_as_not_running():
     harness = Harness(running=True)
     harness.presence.start()

@@ -20,7 +20,9 @@ class WisprPresence:
     """One startup check, then live signals: no polling loop.
 
     Launches come from the running-application list rather than from a launch notification,
-    because macOS never posts one for Wispr Flow (see `running_applications`).
+    because macOS never posts one for Wispr Flow (see `running_applications`). Quits come only
+    from the terminate notification: a query made on a list change has answered "not running"
+    for a Wispr Flow that never quit.
     """
 
     def __init__(
@@ -79,6 +81,12 @@ class WisprPresence:
         """
         running = self.is_running()
         if running == self._reported:
+            return
+        if source == _KVO and not running:
+            # Logged so that these false readings, and any quit only this signal saw, show up.
+            # The trade-off: a quit that posts no terminate notification is missed, and the
+            # next touch relaunches the app (specs/spec.md section 4.4).
+            log.info("presence of %s: ignoring not running (%s)", self._bundle_id, source)
             return
         self._reported = running
         log.info(
