@@ -10,14 +10,20 @@ permissions:
 
 jobs:
   review:
-    if: github.actor != 'dependabot[bot]'
+    # The implementation workflow reviews its own pull requests (branches agent/issue-N from
+    # this repository), so the click that runs their other checks must not start a second
+    # review. A fork cannot skip its review by naming a branch like that.
+    if: >-
+      github.actor != 'dependabot[bot]'
+      && !(startsWith(github.head_ref, 'agent/issue-')
+        && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
 
       - name: Run PR Review Action
-        uses: menil/pr-code-review-action@main
+        uses: menil/issue-and-pr-agent-actions/review@v1
         with:
           # Auto-selects anthropic (preferring the Claude Code subscription token over a
           # billed API key when both are set) if either Anthropic secret is configured,

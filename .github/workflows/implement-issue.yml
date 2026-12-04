@@ -1,0 +1,65 @@
+# Lets a maintainer ask for an issue to be assessed and, if it is real and reproducible,
+# fixed as a pull request, ready for review, by the shared workflow of
+# menil/issue-and-pr-agent-actions (called by @v1, the latest 1.x release). Read "Issue
+# implementation" in that repository's README first. It needs the repository setting "Allow
+# GitHub Actions to create and approve pull requests", it uses the Claude subscription token,
+# and the model only ever runs the commands named below.
+#
+# It starts only when someone with write access applies the ready-to-implement label. To
+# have a maintainer's own new issues worked on automatically, set the repository variable
+# AGENT_AUTO to true; it is off. Add the no-agent label to keep the agent off an issue.
+#
+# A pull request the agent opens does not start validate.yml; close and reopen it to run the
+# checks before merging.
+name: Implement issue
+
+on:
+  issues:
+    types: [opened, labeled]
+
+# Nothing by default; the one job below asks for what the jobs it calls need between them.
+permissions: {}
+
+# One run per issue, queued and never cancelled halfway.
+concurrency:
+  group: implement-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  implement:
+    # The most the called jobs need between them. Each of them asks for less, and none asks
+    # for `workflows`.
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    uses: menil/issue-and-pr-agent-actions/.github/workflows/implement.yml@v1
+    with:
+      # Repository variables, both optional. AGENT_AUTO: only 'true' lets a maintainer's new
+      # issue start a run by itself. AGENT_DAILY_CAP: the most assessments in 24 hours;
+      # unset means 5 and 0 pauses everything.
+      agent_auto: ${{ vars.AGENT_AUTO }}
+      daily_cap: ${{ vars.AGENT_DAILY_CAP }}
+      # The same Nix shell that validate.yml uses.
+      install_nix: true
+      assess_command_tools: "Bash(nix-shell --run 'just test')"
+      # The tests, the formatter and the full check, so a change can be made to pass what
+      # validation will ask.
+      fix_command_tools: "Bash(nix-shell --run 'just test'),Bash(nix-shell --run 'just lint'),Bash(nix-shell --run 'just format'),Bash(nix-shell --run 'just validate')"
+      repository_notes: |
+        Limberwisk is a macOS menu bar app that bridges hardware buttons to dictation apps.
+        The code is in src/limberwisk/ and the tests are in tests/. Only the pure Python
+        logic runs here, on Linux: there is no device, AppKit or Wispr Flow, so do not claim
+        to have verified hardware or macOS behaviour. Run the tests with
+        `nix-shell --run 'just test'`, exactly like that.
+      fix_repository_notes: |
+        Limberwisk is a macOS menu bar app that bridges hardware buttons to dictation apps.
+        The code is in src/limberwisk/ and the tests are in tests/. Only the pure Python
+        logic runs here, on Linux: there is no device, AppKit or Wispr Flow, so do not claim
+        to have verified hardware or macOS behaviour. Run the tests with
+        `nix-shell --run 'just test'`, format with `nix-shell --run 'just format'` and run
+        the full check with `nix-shell --run 'just validate'`, exactly like that. Add a
+        regression test next to the existing ones for any behaviour you change.
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
