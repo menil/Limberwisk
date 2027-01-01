@@ -17,7 +17,7 @@ dependencies = [
     # Pinned exactly because the shipped .app bundles these versions. macOS-only: the
     # app talks to AppKit and USB HID, and the markers keep `pip install -e .[dev]`
     # working on Linux CI, where only the pure logic runs.
-    "hidapi==0.15.0; sys_platform == 'darwin'",
+    "hidapi==0.16.0; sys_platform == 'darwin'",
     "rumps==0.4.0; sys_platform == 'darwin'",
     "pyobjc-framework-Cocoa==13.1; sys_platform == 'darwin'",
     "pyobjc-framework-ServiceManagement==13.1; sys_platform == 'darwin'",
