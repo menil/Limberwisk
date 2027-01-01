@@ -24,7 +24,7 @@ jobs:
     steps:
       - id: release
         name: Open or update the release PR, and tag when it is merged
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
 
   # The tag release-please makes with the built-in token starts no workflow, so the build is
   # called here instead of being triggered by the tag.
